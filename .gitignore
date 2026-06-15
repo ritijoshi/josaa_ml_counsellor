@@ -1,0 +1,13 @@
+# Ignore ML Models and Data
+*.pkl
+*.csv
+*.db
+*.sqlite3
+clean_cutoffs.csv
+
+# Ignore Python Caches
+__pycache__/
+*.pyc
+
+# Ignore Environment Variables
+.env
