@@ -12,7 +12,7 @@ print("Connecting to database...")
 conn = psycopg2.connect(
     dbname="josaa_predictor", 
     user="postgres", 
-    password="{db_password}", 
+    password=f"{db_password}", 
     host="localhost"
 )
 conn.autocommit = True

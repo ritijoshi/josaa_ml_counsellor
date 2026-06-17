@@ -12,7 +12,7 @@ load_dotenv()
 db_password = os.getenv("DB_PASSWORD")
 
 print("Step 1: Fetching historical data...")
-db_uri = 'postgresql://postgres:{db_password}@localhost/josaa_predictor'
+db_uri = f'postgresql://postgres:{db_password}@localhost/josaa_predictor'
 engine = create_engine(db_uri)
 query = """
     SELECT 

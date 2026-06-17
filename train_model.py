@@ -12,7 +12,7 @@ load_dotenv()
 db_password = os.getenv("DB_PASSWORD")
 
 print('Fetching data from databases')
-db_uri = 'postgresql://postgres:{db_password}@localhost/josaa_predictor'
+db_uri = f'postgresql://postgres:{db_password}@localhost/josaa_predictor'
 engine = create_engine(db_uri)
 
 query = """

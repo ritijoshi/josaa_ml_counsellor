@@ -12,7 +12,7 @@ print("Connecting to PostgreSQL...")
 connection = psycopg2.connect(
     dbname="postgres",
     user="postgres",
-    password="{db_password}", # Put your password here
+    password=f"{db_password}", # Put your password here
     host="localhost"
 )
 
