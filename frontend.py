@@ -86,7 +86,9 @@ if app_mode == "Choice List Builder":
             }
             
             try:
-                response = requests.post("http://127.0.0.1:5000/generate-list", json=payload)
+                API_URL = "https://josaa-ml-counsellor.onrender.com"
+
+                response = requests.post(f"{API_URL}/generate-list", json=payload)
                 if response.status_code == 200:
                     results = response.json()
                     df = pd.DataFrame(results)
@@ -195,7 +197,8 @@ elif app_mode == "Live Round Tracker":
                 "target_branch": target_branch
             }
             try:
-                response = requests.post("http://127.0.0.1:5000/evaluate-upgrade", json=payload)
+                API_URL = "https://josaa-ml-counsellor.onrender.com"
+                response = requests.post(f"{API_URL}/evaluate-upgrade", json=payload)
                 if response.status_code == 200:
                     result = response.json()
                     st.divider()
