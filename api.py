@@ -6,15 +6,23 @@ import os
 from dotenv import load_dotenv
 import statistics
 
-app = Flask(__name__)
+from app import app
 
 # ==========================================
 # DATABASE CONNECTION
 # ==========================================
+import os
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
+
 load_dotenv()
-db_password = os.getenv("DB_PASSWORD", "").strip()
-db_uri = f'postgresql://postgres:{db_password}@127.0.0.1/josaa_predictor'
-engine = create_engine(db_uri)
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL is not set")
+
+engine = create_engine(DATABASE_URL)
 
 # ==========================================
 # HELPER FUNCTIONS
